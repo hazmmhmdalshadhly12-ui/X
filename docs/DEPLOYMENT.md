@@ -89,9 +89,11 @@ git push -u origin main
 
 | الإعداد | القيمة |
 | --- | --- |
-| **Build command** | `npm run build:worker` |
+| **Build command** | `npm run build` (الافتراضي — يعمل الآن بناء Cloudflare مباشرة) |
 | **Deploy command** | `npx wrangler deploy` (الافتراضي — اتركه) |
 | **Root directory** | `/` (اتركه فارغاً) |
+
+> سكربت `build` في `package.json` ينفّذ بناء OpenNext لكلود فلير (يشمل `next build` داخلياً ثم التحويل لصيغة Workers). أي من `npm run build` أو `npm run build:worker` يعطي النتيجة نفسها.
 
 > هذان الأمران هما «إعداد البناء» المطلوب في كلود فلير — لا شيء آخر.
 
