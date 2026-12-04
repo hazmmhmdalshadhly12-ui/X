@@ -38,6 +38,16 @@ yarn-error.log*
 # vercel
 .vercel
 
+# cloudflare workers — ناتج بناء OpenNext (لا يُرفع إلى GitHub)
+/.open-next/
+/.wrangler/
+/.dev.vars
+.dev.vars.*
+cloudflare-env.d.ts
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# next.js dev generated
+AGENTS.md

@@ -1,0 +1,29 @@
+// ============================================================
+// إعداد Cloudflare Workers — OpenNext adapter
+// المرجع: https://opennext.js.org/cloudflare/get-started
+// الاسم يصبح أيضاً نطاق الموقع: <name>.<subdomain>.workers.dev
+// ============================================================
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "alshadhly-furniture",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": [
+    // تفعيل واجهات Node.js داخل Workers
+    "nodejs_compat",
+    // السماح بطلبات fetch للروابط العامة (Supabase وغيره)
+    "global_fetch_strictly_public"
+  ],
+  // الملفات الثابتة (صور/JS/CSS) تُقدَّم من شبكة Cloudflare مباشرة
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // إبقاء الـ Worker دافئاً لاستجابة أسرع
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "alshadhly-furniture"
+    }
+  ]
+}

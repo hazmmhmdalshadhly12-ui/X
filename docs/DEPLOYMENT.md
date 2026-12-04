@@ -1,6 +1,6 @@
 # دليل النشر — من الجهاز إلى الإنترنت
 
-المشروع متوافق مع **Vercel** (الأسهل والموصى به لـ Next.js) ومع **Cloudflare** أيضاً. اختر أحدهما.
+المشروع متوافق مع **Vercel** (الأسهل) ومع **Cloudflare Workers** أيضاً — والمستودع مهيّأ مسبقاً لـ Cloudflare بملفات جاهزة ومُختبرة (`wrangler.jsonc` + `open-next.config.ts` + سكربتات البناء). اختر أحدهما.
 
 ---
 
@@ -62,18 +62,82 @@ git push -u origin main
 
 ---
 
-## الطريقة الثانية: Cloudflare Pages
+## الطريقة الثانية: Cloudflare Workers (مُهيّأ ومُختبر ✅)
 
-1. من لوحة Cloudflare: **Workers & Pages → Create → Pages → Connect to Git** واختر المستودع.
-2. إعدادات البناء:
-   - **Framework preset**: `Next.js`
-   - **Build command**: `npx @cloudflare/next-on-pages@1`
-   - **Output directory**: `.vercel/output/static`
-3. أضف نفس متغيرات البيئة أعلاه في **Settings → Environment variables**.
-4. انشر، ثم أضف نطاقك من **Custom domains**.
-5. لا تنسَ تحديث Site URL في Supabase كما في الخطوة 5 أعلاه.
+المستودع يحتوي مسبقاً على كل ملفات الإعداد اللازمة — لا تحتاج تعديل أي كود:
 
-> ملاحظة: دعم Next.js على Cloudflare يتم عبر `next-on-pages` وبعض الميزات قد تحتاج ضبطاً إضافياً — إن واجهت مشكلة، Vercel هو الخيار الأكثر سلاسة لهذا المشروع.
+| الملف | وظيفته |
+| --- | --- |
+| `wrangler.jsonc` | إعداد الـ Worker (الاسم `alshadhly-furniture`، Node.js compat، الملفات الثابتة) |
+| `open-next.config.ts` | مُحوّل OpenNext لتشغيل Next.js 16 على Workers |
+| `public/_headers` | تخزين دائم للملفات الثابتة في متصفح الزائر |
+| `package.json` | سكربتات: `build:worker` / `preview:worker` / `deploy:worker` |
+
+> تم اختبار هذا الإعداد فعلياً على بيئة تشغيل Cloudflare (workerd): كل الصفحات والسلة وإتمام الطلب والمسارات العربية/الإنجليزية والصور تعمل.
+
+### 1) ارفع الكود إلى GitHub
+
+نفس خطوات Vercel أعلاه (git push إلى المستودع).
+
+### 2) أنشئ Worker واربطه بالمستودع
+
+1. من لوحة Cloudflare: **Workers & Pages → Create → Worker → Connect to Git** (أو Create application → GitHub).
+2. اسمّح لتطبيق **Cloudflare Workers & Pages** بالوصول إلى المستودع.
+3. اختر المستودع، وسمِّ المشروع **`alshadhly-furniture`** بالضبط (يجب أن يطابق `name` داخل `wrangler.jsonc` وإلا فشل البناء).
+
+### 3) إعدادات البناء (Build settings)
+
+| الإعداد | القيمة |
+| --- | --- |
+| **Build command** | `npm run build:worker` |
+| **Deploy command** | `npx wrangler deploy` (الافتراضي — اتركه) |
+| **Root directory** | `/` (اتركه فارغاً) |
+
+> هذان الأمران هما «إعداد البناء» المطلوب في كلود فلير — لا شيء آخر.
+
+### 4) متغيرات البيئة — في مكانين مهمّين!
+
+**أ) متغيرات البناء** (Settings → Build → **Build variables and secrets**):
+هذه ضرورية لأن متغيرات `NEXT_PUBLIC_*` تُدمج داخل ملفات الموقع أثناء البناء نفسه:
+
+| المتغير | القيمة |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | رابط مشروع Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | المفتاح العام anon |
+| `NEXT_PUBLIC_SITE_URL` | رابط موقعك النهائي (مثال: `https://alshadhly-furniture.YOUR-NAME.workers.dev`) |
+
+**ب) متغيرات التشغيل** (Settings → **Variables and Secrets** للـ Worker نفسه):
+نفس الثلاثة أعلاه + الاختيارية:
+
+| المتغير | النوع | ملاحظة |
+| --- | --- | --- |
+| `TURNSTILE_SECRET_KEY` | Secret | (اختياري) حماية النماذج |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Variable | (اختياري) |
+
+### 5) انشر واحصل على الرابط
+
+1. اضغط **Save and Deploy** وانتظر 3-5 دقائق.
+2. رابطك: `https://alshadhly-furniture.YOUR-SUBDOMAIN.workers.dev`
+3. أي push جديد إلى `main` يعيد البناء والنشر تلقائياً.
+
+### 6) ربط نطاقك الخاص (اختياري)
+
+1. أضف نطاقك إلى حساب Cloudflare (DNS) إن لم يكن مضافاً.
+2. من صفحة الـ Worker: **Settings → Domains & Routes → Add → Custom domain**.
+3. حدّث `NEXT_PUBLIC_SITE_URL` في متغيرات البناء والتشغيل إلى النطاق النهائي ثم أعد النشر (Retry build من Builds).
+
+### 7) حدّث Supabase
+
+من **Authentication → URL Configuration**:
+- **Site URL**: رابطك النهائي.
+- **Redirect URLs**: أضف `https://alshadhly-furniture.YOUR-SUBDOMAIN.workers.dev/**` ورابط نطاقك `https://your-domain.com/**`.
+
+### ملاحظات تقنية لكلود فلير
+
+- **الصور**: تُقدَّم الصور كما هي (بدون تحويل تلقائي). إن أردت ضغطاً وتحويلات احترافية لاحقاً يمكن إضافة ربط Cloudflare Images (مدفوع) في `wrangler.jsonc` — غير مطلوب للتشغيل.
+- **اختبار محلي قبل النشر**: `npm run preview:worker` يشغّل نسخة Workers الحقيقية على جهازك.
+- **النشر من الجهاز مباشرة**: `npm run deploy:worker` (يتطلب `npx wrangler login` مرة واحدة).
+- أصدرت Cloudflare أيضاً أداة أحدث اسمها **vinext** (بديل رسمي تجريبي لـ Next.js على Vite) — فحص التوافق أعطى 95%، لكن هذا المستودع مضبوط على مسار **OpenNext** الأنضج والمُختبر، وهو ما نوصي به.
 
 ---
 

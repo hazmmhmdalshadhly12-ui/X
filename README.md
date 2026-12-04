@@ -120,7 +120,7 @@ npm run build && npm start
 
 ## النشر
 
-راجع `docs/DEPLOYMENT.md` — المشروع جاهز لـ **Vercel** (الأسهل) أو **Cloudflare**.
+راجع `docs/DEPLOYMENT.md` — المشروع جاهز لـ **Vercel** (الأسهل) أو **Cloudflare Workers** (مهيّأ ومُختبر مسبقاً بـ OpenNext: `wrangler.jsonc` + أمر البناء `npm run build:worker`).
 
 ## فحوصات الجودة
 
