@@ -1,0 +1,284 @@
+{
+  "meta": {
+    "siteName": "Al-Shadhly Luxury Furniture",
+    "shortName": "Al-Shadhly",
+    "title": "Al-Shadhly Luxury Furniture | Bedrooms, Dining Corners & Full Home Packages",
+    "description": "Al-Shadhly Luxury Furniture — complete home furnishing packages: bedrooms, kids rooms, dining corners, vitrines and shoe cabinets. Premium craftsmanship with delivery and installation.",
+    "ogAlt": "Classic luxury furniture by Al-Shadhly"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "products": "Products & Offers",
+    "gallery": "Our Work",
+    "testimonials": "Testimonials",
+    "faq": "FAQ",
+    "contact": "Contact Us",
+    "order": "Get a Quote",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "common": {
+    "browseOffers": "Browse Offers",
+    "browseProducts": "Browse Products",
+    "whatsappUs": "WhatsApp Us",
+    "callNow": "Call Now",
+    "orderNow": "Order Now",
+    "askPrice": "Request Price",
+    "viewAll": "View All",
+    "details": "Details",
+    "back": "Back",
+    "loading": "Loading...",
+    "submit": "Submit",
+    "sending": "Sending...",
+    "optional": "optional",
+    "close": "Close",
+    "next": "Next",
+    "previous": "Previous",
+    "egp": "EGP",
+    "free": "Free Gift",
+    "included": "Included",
+    "new": "New",
+    "error": "Something went wrong, please try again.",
+    "notConfiguredTitle": "Forms are not enabled yet",
+    "notConfiguredBody": "This form requires the database (Supabase) to be connected. You can reach us directly via the phone or WhatsApp numbers shown on this page, or follow the setup guide shipped with the project."
+  },
+  "home": {
+    "heroKicker": "Al-Shadhly Luxury Furniture",
+    "heroTitle": "Refined Furniture Worthy of Your Home",
+    "heroSubtitle": "Furnish your entire home with beautiful classic furniture at unbeatable offers — bedrooms, kids rooms, dining corners, vitrines, shoe cabinets and mirrors, crafted to last.",
+    "heroCtaPrimary": "View Current Offers",
+    "heroCtaSecondary": "Contact Us",
+    "statsTitle": "Why Al-Shadhly?",
+    "stats": {
+      "packages": "Full home packages",
+      "packagesDesc": "Complete offers covering every room",
+      "factory": "Straight from the showroom",
+      "factoryDesc": "No middlemen prices with quality guarantee",
+      "delivery": "Delivery & installation",
+      "deliveryDesc": "Door-to-door delivery and installation service",
+      "guarantee": "Manufacturing warranty",
+      "guaranteeDesc": "Dried wood and finishes built for daily use"
+    },
+    "offersKicker": "Exclusive offers",
+    "offersTitle": "Complete Home Furnishing Packages",
+    "offersSubtitle": "Pick the package that fits your space and budget — every offer is customizable in sizes and colors.",
+    "offersBadge": "Special Offer",
+    "offersContents": "Package contents",
+    "categoriesKicker": "Our categories",
+    "categoriesTitle": "Everything Your Home Needs, in One Place",
+    "categoriesSubtitle": "Browse furniture by type and pick what suits your taste.",
+    "featuredKicker": "Handpicked",
+    "featuredTitle": "Featured Products",
+    "galleryKicker": "Our work",
+    "galleryTitle": "Our Touch in Our Customers' Homes",
+    "gallerySubtitle": "Samples of our finishes and designs that we are proud of.",
+    "testimonialsKicker": "Testimonials",
+    "testimonialsTitle": "What Do Our Customers Say?",
+    "faqKicker": "FAQ",
+    "faqTitle": "Answers to Our Customers' Top Questions",
+    "ctaTitle": "Ready to Furnish Your Home?",
+    "ctaSubtitle": "Contact us now and get a custom quote for your space and needs.",
+    "ctaButton": "Get a Quote",
+    "ctaWhatsApp": "WhatsApp Us"
+  },
+  "products": {
+    "title": "Products & Offers",
+    "subtitle": "Browse Al-Shadhly's collection of classic luxury furniture and complete packages.",
+    "allCategories": "All",
+    "offersOnly": "Offers only",
+    "filter": "Filter",
+    "empty": "No products in this category yet.",
+    "offerBadge": "Special Offer",
+    "featuredBadge": "Featured",
+    "askPrice": "Request Price",
+    "resultsCount": "{count} products",
+    "sortNewest": "Newest",
+    "sortCheapest": "Lowest price"
+  },
+  "product": {
+    "contents": "Package contents",
+    "orderCta": "Order This Product",
+    "whatsappCta": "Ask via WhatsApp",
+    "whatsappMessage": "Hello, I'm interested in {name} from Al-Shadhly Furniture, could you share more details?",
+    "relatedTitle": "Related Products",
+    "category": "Category",
+    "price": "Price",
+    "notFound": "Product not found",
+    "backToProducts": "Back to products",
+    "inOffer": "This product is part of our current offers"
+  },
+  "gallery": {
+    "title": "Our Work",
+    "subtitle": "Photos from our showroom, designs and finishes — quality you can see.",
+    "items": "photos",
+    "empty": "No photos yet."
+  },
+  "testimonials": {
+    "title": "Testimonials",
+    "subtitle": "Our customers' trust is our most valuable asset.",
+    "shareTitle": "Share Your Experience",
+    "shareSubtitle": "Your feedback helps others choose — reviews are published after moderation.",
+    "form": {
+      "name": "Name",
+      "city": "City",
+      "rating": "Your rating",
+      "text": "Your review",
+      "submit": "Send Review"
+    },
+    "success": "Thank you! Your review was received and will be published after review.",
+    "stars": "stars"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Everything you need to know before buying from Al-Shadhly."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "Our team is ready to answer your questions and help you choose the right furniture for your home.",
+    "infoTitle": "Contact information",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "address": "Address",
+    "hours": "Working hours",
+    "followUs": "Follow us",
+    "form": {
+      "title": "Send Us a Message",
+      "name": "Full name",
+      "phone": "Mobile number",
+      "email": "Email (optional)",
+      "subject": "Subject",
+      "message": "Your message",
+      "subjects": {
+        "general": "General inquiry",
+        "offer": "Offer inquiry",
+        "product": "Product inquiry",
+        "complaint": "Complaint",
+        "other": "Other"
+      },
+      "submit": "Send Message",
+      "success": "Your message was sent successfully! We will get back to you shortly.",
+      "error": "Could not send the message, please check your data and try again."
+    }
+  },
+  "order": {
+    "title": "Get a Quote",
+    "subtitle": "Fill in your details and our team will contact you to finalize the details and final price based on your space.",
+    "form": {
+      "name": "Full name",
+      "phone": "Mobile number",
+      "city": "City / Governorate",
+      "address": "Detailed address (optional)",
+      "product": "Requested product / offer",
+      "noProduct": "General request / full home furnishing",
+      "notes": "Additional notes (optional)",
+      "submit": "Send Request",
+      "success": "Your request was received! We will contact you soon to finalize the details.",
+      "error": "Could not send the request, please check your data and try again."
+    }
+  },
+  "about": {
+    "title": "About Us",
+    "kicker": "Our story",
+    "subtitle": "A showroom specialized in classic luxury furniture and complete home packages",
+    "storyTitle": "Our Story with Furniture",
+    "storyP1": "Al-Shadhly Luxury Furniture is the destination for those seeking finely crafted classic furniture at fair prices. We select our timber carefully and supervise every stage of manufacturing and finishing, so your furniture arrives exactly as we would want it in our own homes.",
+    "storyP2": "We believe furnishing a home is a lifetime project. That's why we created complete packages covering bedrooms, kids rooms, dining corners, vitrines, shoe cabinets and mirrors — so you get a coordinated home with one click, without the hassle of matching pieces from different places.",
+    "valuesTitle": "Our Working Values",
+    "values": {
+      "qualityTitle": "Quality without compromise",
+      "qualityDesc": "Dried wood and finishing materials that endure daily use.",
+      "honestyTitle": "Honest promises",
+      "honestyDesc": "The product arrives exactly as agreed, same look and specs.",
+      "serviceTitle": "Service before and after sale",
+      "serviceDesc": "We accompany you from selection to installation and after-sales.",
+      "fairTitle": "Fair price",
+      "fairDesc": "Direct from-showroom prices with no middlemen."
+    },
+    "workshopTitle": "From Our Workshop to Your Home",
+    "workshopP": "We manufacture and finish with skilled craftsmen and display our latest models in the showroom — the photos in our gallery speak for themselves.",
+    "ctaTitle": "Visit Our Showroom",
+    "ctaSubtitle": "See the furniture in person and choose at your own pace."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "updated": "Last updated",
+    "intro": "At Al-Shadhly Luxury Furniture we respect your privacy and are committed to protecting your personal data. This policy explains what data we collect and how we use it.",
+    "sections": [
+      {
+        "h": "Data We Collect",
+        "p": "We collect data you voluntarily provide when contacting us: name, mobile number, email (if provided), city and address, and the content of your messages and requests. We never collect sensitive data such as card details through this website."
+      },
+      {
+        "h": "How We Use Your Data",
+        "p": "We use your data exclusively to answer your inquiries, prepare quotes, fulfill and follow up on orders, and improve the website experience through anonymous visit statistics."
+      },
+      {
+        "h": "Sharing with Third Parties",
+        "p": "We do not sell or share your personal data with any advertising or marketing party. We may share the minimum necessary data with shipping and installation companies to fulfill your order only."
+      },
+      {
+        "h": "Cookies",
+        "p": "The website uses only essential technical cookies to operate and remember your language preference; no advertising tracking cookies are used."
+      },
+      {
+        "h": "Data Security",
+        "p": "Your data is stored in a database protected by strict access policies, visible only to our dedicated customer service team."
+      },
+      {
+        "h": "Your Rights",
+        "p": "You may at any time request to view, correct or delete your data by contacting us through the numbers listed on our contact page."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms & Conditions",
+    "updated": "Last updated",
+    "intro": "By using the Al-Shadhly Luxury Furniture website you agree to the following terms, which govern the use of the website and requesting products and offers.",
+    "sections": [
+      {
+        "h": "Using the Website",
+        "p": "This website is used to learn about our products and offers, contact us, and submit quote requests. It may not be used for any unlawful purpose or to send spam or inappropriate content through the forms."
+      },
+      {
+        "h": "Products & Prices",
+        "p": "We strive for accurate photos and prices. However, colors may vary slightly depending on your screen, and prices remain subject to final confirmation upon contact due to differences in sizes and finishes."
+      },
+      {
+        "h": "Orders & Quotes",
+        "p": "Submitting a request through the website is a quote request and not a binding sales contract. The order is confirmed after contact and agreement on specs, price and down payment."
+      },
+      {
+        "h": "Delivery & Installation",
+        "p": "Delivery and installation are scheduled by agreement; lead times vary by order and required finishes. Delivery fees may apply depending on the region."
+      },
+      {
+        "h": "Warranty & Replacement",
+        "p": "Our products carry a warranty against manufacturing defects as agreed in writing at contract time; the warranty does not cover misuse or scratches from normal use."
+      },
+      {
+        "h": "Intellectual Property",
+        "p": "All website content including photos, designs and texts belongs to Al-Shadhly and may not be used commercially without written permission."
+      },
+      {
+        "h": "Changes to These Terms",
+        "p": "We may update these terms when needed; the update applies from its publication date on the website."
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "message": "It seems you followed a broken link or the page was moved.",
+    "backHome": "Back to Home"
+  },
+  "footer": {
+    "about": "A showroom specialized in classic luxury furniture and complete home furnishing packages at the best offers.",
+    "quickLinks": "Quick links",
+    "contactUs": "Contact us",
+    "ourCategories": "Categories",
+    "rights": "All rights reserved",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions"
+  }
+}

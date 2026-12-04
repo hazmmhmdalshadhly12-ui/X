@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+/* ============================================================
+   معرض الشاذلي — نظام التصميم
+   Classic luxury furniture identity: warm woods, bronze, cream
+   ============================================================ */
+
+@theme {
+  /* Palette */
+  --color-ink: #221a12;
+  --color-espresso: #3a2d20;
+  --color-walnut: #5d4632;
+  --color-bronze: #b08d57;
+  --color-bronze-dark: #8f6f42;
+  --color-bronze-light: #cfb284;
+  --color-gold: #d9bc7d;
+  --color-cream: #faf7f1;
+  --color-sand: #f2ebdf;
+  --color-linen: #e5dac6;
+  --color-line: #e8e0d0;
+
+  /* Typography */
+  --font-heading: var(--font-amiri), var(--font-playfair), Georgia, serif;
+  --font-body: var(--font-tajawal), var(--font-inter), system-ui, sans-serif;
+
+  /* Motion */
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgb(34 26 18 / 0.05), 0 8px 24px -8px rgb(34 26 18 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(34 26 18 / 0.06), 0 18px 40px -12px rgb(34 26 18 / 0.22);
+}
+
+:root {
+  --header-h: 4.5rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-bronze);
+  color: #fff;
+}
+
+/* Headings default to the serif display font */
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-heading);
+}
+
+/* زر أساسي كأداة قابلة لـ @apply */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold
+         transition-all duration-300 ease-(--ease-luxe) focus-visible:outline-2
+         focus-visible:outline-offset-2 focus-visible:outline-bronze disabled:cursor-not-allowed
+         disabled:opacity-60;
+}
+
+@layer components {
+  .btn-primary {
+    @apply btn bg-espresso text-cream shadow-(--shadow-card) hover:-translate-y-0.5
+           hover:bg-bronze-dark hover:shadow-(--shadow-lift);
+  }
+
+  .btn-bronze {
+    @apply btn bg-bronze text-white shadow-(--shadow-card) hover:-translate-y-0.5
+           hover:bg-bronze-dark hover:shadow-(--shadow-lift);
+  }
+
+  .btn-outline {
+    @apply btn border border-bronze/60 bg-transparent text-espresso hover:border-bronze
+           hover:bg-bronze/10;
+  }
+
+  .btn-ghost-light {
+    @apply btn border border-white/50 bg-white/10 text-white backdrop-blur-sm
+           hover:border-white hover:bg-white/20;
+  }
+
+  .btn-whatsapp {
+    @apply btn bg-[#1faa55] text-white shadow-(--shadow-card) hover:-translate-y-0.5
+           hover:bg-[#178a43] hover:shadow-(--shadow-lift);
+  }
+  .container-luxe {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card-luxe {
+    @apply rounded-2xl border border-line bg-white shadow-(--shadow-card);
+  }
+
+  .input-luxe {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink
+           placeholder:text-ink/35 transition-colors duration-200
+           focus:border-bronze focus:outline-none focus:ring-2 focus:ring-bronze/25;
+  }
+
+  .label-luxe {
+    @apply mb-1.5 block text-sm font-bold text-espresso;
+  }
+
+  .kicker {
+    @apply inline-flex items-center gap-2 text-xs font-bold tracking-[0.25em]
+           uppercase text-bronze;
+  }
+
+  .kicker::before {
+    content: "";
+    @apply h-px w-8 bg-bronze/70;
+  }
+
+  .section-pad {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .nav-link {
+    @apply relative py-1 text-sm font-bold text-espresso/80 transition-colors
+           duration-200 hover:text-bronze;
+  }
+
+  .nav-link::after {
+    content: "";
+    @apply absolute -bottom-0.5 start-0 h-0.5 w-0 bg-bronze transition-all
+           duration-300 ease-(--ease-luxe);
+  }
+
+  .nav-link:hover::after,
+  .nav-link[data-active="true"]::after {
+    @apply w-full;
+  }
+
+  .nav-link[data-active="true"] {
+    @apply text-bronze-dark;
+  }
+
+  .badge-offer {
+    @apply inline-flex items-center gap-1 rounded-full bg-bronze px-3 py-1 text-xs
+           font-bold text-white shadow-sm;
+  }
+
+  .badge-soft {
+    @apply inline-flex items-center gap-1 rounded-full bg-sand px-3 py-1 text-xs
+           font-bold text-espresso;
+  }
+
+  .table-luxe {
+    @apply w-full text-start text-sm;
+  }
+
+  .table-luxe thead th {
+    @apply bg-sand/70 px-4 py-3 text-start text-xs font-bold uppercase tracking-wide
+           text-espresso/70;
+  }
+
+  .table-luxe tbody td {
+    @apply border-t border-line px-4 py-3 align-middle;
+  }
+
+  .table-luxe tbody tr {
+    @apply transition-colors hover:bg-sand/40;
+  }
+}
+
+/* ---------- Scroll reveal animation ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s var(--ease-luxe),
+    transform 0.7s var(--ease-luxe);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .btn, .card-luxe, .nav-link::after {
+    transition: none !important;
+  }
+}
+
+/* ---------- Ornamental divider ---------- */
+
+.ornament {
+  @apply flex items-center justify-center gap-3 text-bronze;
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  @apply h-px w-16 bg-gradient-to-r from-transparent via-bronze/70 to-bronze/70 sm:w-24;
+}
+
+.ornament::after {
+  @apply bg-gradient-to-l from-transparent via-bronze/70 to-bronze/70;
+}
+
+/* ---------- Hero gradient overlay ---------- */
+
+.hero-overlay {
+  background:
+    linear-gradient(
+      to top,
+      rgb(20 14 8 / 0.82) 0%,
+      rgb(20 14 8 / 0.45) 45%,
+      rgb(20 14 8 / 0.25) 100%
+    );
+}
+
+/* ---------- Lightbox backdrop ---------- */
+
+.lightbox-backdrop {
+  background: rgb(15 11 7 / 0.92);
+  backdrop-filter: blur(4px);
+}
+
+/* ---------- Custom scrollbar (subtle, desktop only) ---------- */
+
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-sand);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-bronze-light);
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-bronze);
+  }
+}
