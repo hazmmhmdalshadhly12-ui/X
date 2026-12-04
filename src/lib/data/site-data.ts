@@ -21,6 +21,7 @@ import type {
   GalleryItem,
   Message,
   Order,
+  OrderItem,
   Product,
   SiteSettings,
   Testimonial,
@@ -303,11 +304,34 @@ export async function getAdminOrders(): Promise<Order[]> {
   if (!isSupabaseConfigured()) return [];
   try {
     const supabase = await getSupabaseServerClient();
-    const { data } = await supabase
+    const { data: orders } = await supabase
       .from("orders")
       .select("*")
       .order("created_at", { ascending: false });
-    return (data as Order[]) ?? [];
+    if (!orders || orders.length === 0) return [];
+
+    // جلب أصناف المتجر المرتبطة (إن وُجد جدول order_items بعد هجرة 00003)
+    const grouped = new Map<string, OrderItem[]>();
+    try {
+      const { data: items, error: itemsError } = await supabase
+        .from("order_items")
+        .select("*")
+        .in("order_id", orders.map((o: Order) => o.id));
+      if (!itemsError && items) {
+        for (const item of items as OrderItem[]) {
+          const list = grouped.get(item.order_id) ?? [];
+          list.push(item);
+          grouped.set(item.order_id, list);
+        }
+      }
+    } catch {
+      // الجدول غير موجود بعد — طلبات بلا أصناف
+    }
+
+    return (orders as Order[]).map((o) => ({
+      ...o,
+      items: grouped.get(o.id) ?? [],
+    }));
   } catch {
     return [];
   }

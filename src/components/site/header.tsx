@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Menu, X, Phone, Sofa, Globe } from "lucide-react";
 import { cn, telLink } from "@/lib/utils";
+import { CartButton } from "./cart-button";
 
 const NAV_ITEMS = [
   { href: "/", key: "home" },
@@ -81,6 +82,9 @@ export function SiteHeader({ businessName, phone }: { businessName: string; phon
         </nav>
 
         <div className="flex items-center gap-2">
+          {/* سلة التسوق */}
+          <CartButton />
+
           {/* تبديل اللغة */}
           <Link
             href={pathname}
@@ -143,8 +147,16 @@ export function SiteHeader({ businessName, phone }: { businessName: string; phon
             </Link>
           ))}
           <Link
-            href="/order"
+            href="/cart"
+            onClick={() => setOpen(false)}
             className="btn-bronze mt-3 w-full"
+          >
+            {t("cart")}
+          </Link>
+          <Link
+            href="/order"
+            onClick={() => setOpen(false)}
+            className="btn-outline w-full"
           >
             {common("orderNow")}
           </Link>

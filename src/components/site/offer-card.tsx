@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { Check, Sparkles } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/utils";
+import { AddToCartButton } from "./add-to-cart";
 
 /** كرت عرض مميز (لباقات تجهيز الشقق) — يعرض المكونات والسعر */
 export function OfferCard({ offer, index = 0 }: { offer: Product; index?: number }) {
@@ -64,12 +65,30 @@ export function OfferCard({ offer, index = 0 }: { offer: Product; index?: number
               <span className="text-2xl font-black text-bronze-dark">{price}</span>
             </div>
           )}
-          <Link
-            href={`/order?product=${offer.slug}`}
-            className="btn-bronze px-5 py-2.5 text-xs"
-          >
-            {tc("orderNow")}
-          </Link>
+          {offer.price !== null ? (
+            <div className="flex flex-col items-end gap-2">
+              <AddToCartButton
+                size="md"
+                product={{
+                  slug: offer.slug,
+                  nameAr: offer.name_ar,
+                  nameEn: offer.name_en,
+                  price: offer.price,
+                  imageUrl: image?.url ?? null,
+                }}
+              />
+              <Link
+                href={`/products/${offer.slug}`}
+                className="text-[11px] font-bold text-espresso/55 underline underline-offset-4 transition-colors hover:text-bronze"
+              >
+                {tc("details")}
+              </Link>
+            </div>
+          ) : (
+            <Link href={`/order?product=${offer.slug}`} className="btn-bronze px-5 py-2.5 text-xs">
+              {tc("orderNow")}
+            </Link>
+          )}
         </div>
       </div>
     </article>

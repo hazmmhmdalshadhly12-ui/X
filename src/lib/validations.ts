@@ -63,6 +63,31 @@ export const orderFormSchema = z.object({
 export type OrderFormValues = z.infer<typeof orderFormSchema>;
 export type OrderFormInput = z.input<typeof orderFormSchema>;
 
+// ---------- نموذج إتمام الشراء (المتجر) ----------
+
+/** صنف واحد في السلة (يُرسل كسلسلة JSON ويُتحقق منه على السيرفر) */
+export const checkoutItemSchema = z.object({
+  slug: z.string().trim().min(1).max(120),
+  qty: z.coerce.number().int().min(1, "الكمية غير صحيحة").max(99),
+});
+
+export const checkoutFormSchema = z.object({
+  name: z.string().trim().min(3, "الاسم قصير جداً").max(80, "الاسم طويل جداً"),
+  phone: egyptianPhone,
+  city: z.string().trim().min(2, "أدخل المدينة").max(60, "اسم المدينة طويل"),
+  address: z.string().trim().min(10, "أدخل عنواناً تفصيلياً يكفي للتوصيل").max(300, "العنوان طويل جداً"),
+  notes: z
+    .union([z.string().trim().max(1000), z.literal("")])
+    .optional()
+    .transform((v) => (v ? v : null)),
+  website: z.string().max(0, "تم رفض الإرسال").optional().default(""),
+  formLoadedAt: z.string().optional(),
+  locale: z.enum(["ar", "en"]).default("ar"),
+});
+
+export type CheckoutFormValues = z.infer<typeof checkoutFormSchema>;
+export type CheckoutFormInput = z.input<typeof checkoutFormSchema>;
+
 export const testimonialFormSchema = z.object({
   customer_name: z.string().trim().min(2, "الاسم قصير جداً").max(60),
   city: z
@@ -231,7 +256,7 @@ export type ActionErrorCode =
 
 export type ActionState =
   | { status: "idle" }
-  | { status: "success"; message: string }
+  | { status: "success"; message: string; orderNumber?: string }
   | {
       status: "error";
       message: string;

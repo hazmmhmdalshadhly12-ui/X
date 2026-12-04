@@ -5,6 +5,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Amiri, Tajawal, Playfair_Display, Inter } from "next/font/google";
 import { routing, isRtl } from "@/i18n/routing";
 import { getSiteSettings, getCategories } from "@/lib/data/site-data";
+import { CartProvider } from "@/lib/cart";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { WhatsAppFloat } from "@/components/site/whatsapp-float";
@@ -125,11 +126,13 @@ export default async function LocaleLayout({
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
-          <SiteHeader businessName={businessName} phone={settings.business.phone} />
-          <main className="flex-1">{children}</main>
-          <SiteFooter business={settings.business} categories={categories} />
-          <WhatsAppFloat whatsapp={settings.business.whatsapp} />
-          <PageViewTracker />
+          <CartProvider>
+            <SiteHeader businessName={businessName} phone={settings.business.phone} />
+            <main className="flex-1">{children}</main>
+            <SiteFooter business={settings.business} categories={categories} />
+            <WhatsAppFloat whatsapp={settings.business.whatsapp} />
+            <PageViewTracker />
+          </CartProvider>
         </NextIntlClientProvider>
       </body>
     </html>

@@ -6,7 +6,8 @@
 supabase/
 ├── migrations/
 │   ├── 00001_schema.sql   # الجداول + الفهارس + الدوال + RLS
-│   └── 00002_storage.sql  # دلو الصور media + سياساته
+│   ├── 00002_storage.sql  # دلو الصور media + سياساته
+│   └── 00003_store.sql    # المتجر: order_items + دالة place_store_order + إصلاح منح الإدارة
 ├── seed.sql               # بيانات البداية (قابلة للتخطي)
 ├── config.toml            # إعدادات CLI (اختيارية)
 └── README.md              # هذا الملف
@@ -26,7 +27,8 @@ supabase/
 
 1. أولاً: محتوى `migrations/00001_schema.sql`
 2. ثانياً: محتوى `migrations/00002_storage.sql`
-3. (اختياري لكن مُوصى به): محتوى `seed.sql` لتعبئة الموقع بمحتوى البداية
+3. ثالثاً: محتوى `migrations/00003_store.sql` (المتجر والسلة + صلاحيات إدارة الطلبات)
+4. (اختياري لكن مُوصى به): محتوى `seed.sql` لتعبئة الموقع بمحتوى البداية
 
 > الملفات مصممة لتكون قابلة لإعادة التنفيذ دون أخطاء (IF NOT EXISTS / ON CONFLICT / DROP POLICY IF EXISTS).
 

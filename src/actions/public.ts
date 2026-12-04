@@ -8,12 +8,14 @@
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
+  checkoutFormSchema,
+  checkoutItemSchema,
   contactFormSchema,
   orderFormSchema,
   testimonialFormSchema,
   type ActionState,
 } from "@/lib/validations";
-import type { ZodError } from "zod";
+import { z, type ZodError } from "zod";
 
 const MIN_FILL_TIME_MS = 2000; // أقل من ثانيتين = على الأرجح بوت
 
@@ -215,6 +217,96 @@ export async function submitOrderAction(
     return { status: "success", message: "OK" };
   } catch {
     return { status: "error", message: "تعذر إرسال الطلب، حاول مرة أخرى." };
+  }
+}
+
+// ------------------------------------------------------------
+// إتمام الشراء من المتجر (سلة تسوق + دفع عند الاستلام)
+// الأسعار تُقرأ من قاعدة البيانات داخل دالة ذرّية — لا يُوثق في سعر العميل
+// ------------------------------------------------------------
+
+export async function submitCartOrderAction(
+  _prev: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const raw = Object.fromEntries(formData.entries());
+
+  const parsed = checkoutFormSchema.safeParse(raw);
+  if (!parsed.success) {
+    return {
+      status: "error",
+      code: "VALIDATION",
+      message: "تحقق من البيانات المدخلة",
+      fieldErrors: fieldErrorsOf(parsed.error),
+    };
+  }
+
+  const values = parsed.data;
+
+  // تحقق أصناف السلة (مرسلة كنص JSON)
+  let itemsRaw: unknown;
+  try {
+    itemsRaw = JSON.parse(String(formData.get("items") ?? "[]"));
+  } catch {
+    return { status: "error", message: "السلة غير صالحة، حدّث الصفحة وحاول مرة أخرى." };
+  }
+  const itemsParsed = z
+    .array(checkoutItemSchema)
+    .min(1, "السلة فارغة — أضف منتجات أولاً")
+    .max(30)
+    .safeParse(itemsRaw);
+  if (!itemsParsed.success) {
+    return {
+      status: "error",
+      code: "VALIDATION",
+      message: itemsParsed.error.issues[0]?.message ?? "السلة غير صالحة",
+    };
+  }
+
+  if (isLikelyBot(values.website, values.formLoadedAt)) {
+    return { status: "success", message: "OK" };
+  }
+
+  if (!isSupabaseConfigured()) {
+    return { status: "error", code: "NOT_CONFIGURED", message: "قاعدة البيانات غير مربوطة" };
+  }
+
+  const turnstileOk = await verifyTurnstile(
+    (formData.get("cf-turnstile-response") as string) ?? null
+  );
+  if (!turnstileOk) {
+    return { status: "error", message: "فشل التحقق الأمني، أعد المحاولة." };
+  }
+
+  const allowed = await checkRateLimit(`order:${values.phone}`, 5, 3600);
+  if (!allowed) {
+    return {
+      status: "error",
+      code: "RATE_LIMIT",
+      message: "أرسلت عدة طلبات خلال وقت قصير، حاول مرة أخرى بعد ساعة.",
+    };
+  }
+
+  try {
+    const supabase = await getSupabaseServerClient();
+    const { data: order, error } = await supabase.rpc("place_store_order", {
+      p_customer_name: values.name,
+      p_phone: values.phone,
+      p_city: values.city,
+      p_address: values.address,
+      p_notes: values.notes,
+      p_locale: values.locale,
+      p_items: itemsParsed.data.map((i) => ({ slug: i.slug, qty: i.qty })),
+    });
+    if (error) throw error;
+
+    const orderNumber =
+      order && typeof order === "object" && "order_number" in order
+        ? String((order as { order_number?: string }).order_number ?? "")
+        : "";
+    return { status: "success", message: "OK", orderNumber: orderNumber || undefined };
+  } catch {
+    return { status: "error", message: "تعذر إتمام الطلب، حاول مرة أخرى أو تواصل معنا هاتفياً." };
   }
 }
 

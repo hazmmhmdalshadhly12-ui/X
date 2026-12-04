@@ -93,6 +93,18 @@ export type Message = {
 
 export type OrderStatus = "new" | "contacted" | "confirmed" | "delivered" | "cancelled";
 
+/** صنف داخل طلب متجر */
+export type OrderItem = {
+  id: string;
+  order_id: string;
+  product_id: string | null;
+  product_name_snapshot: string;
+  unit_price: number;
+  quantity: number;
+  line_total: number;
+  created_at: string;
+};
+
 export type Order = {
   id: string;
   customer_name: string;
@@ -106,6 +118,12 @@ export type Order = {
   status: OrderStatus;
   created_at: string;
   updated_at: string;
+  /** حقول المتجر (هجرة 00003) — قد تكون غائبة في طلبات عروض الأسعار القديمة */
+  order_number?: string | null;
+  total_amount?: number | null;
+  payment_method?: "quote" | "cod" | null;
+  source?: "quote" | "store" | null;
+  items?: OrderItem[];
 };
 
 // ---------- إعدادات الموقع (site_settings.value jsonb) ----------

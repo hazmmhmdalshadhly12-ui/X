@@ -15,6 +15,7 @@
     "faq": "FAQ",
     "contact": "Contact Us",
     "order": "Get a Quote",
+    "cart": "Shopping Cart",
     "menu": "Menu",
     "close": "Close"
   },
@@ -24,6 +25,12 @@
     "whatsappUs": "WhatsApp Us",
     "callNow": "Call Now",
     "orderNow": "Order Now",
+    "addToCart": "Add to Cart",
+    "addedToCart": "Added",
+    "viewCart": "View Cart",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "remove": "Remove",
     "askPrice": "Request Price",
     "viewAll": "View All",
     "details": "Details",
@@ -99,6 +106,8 @@
   "product": {
     "contents": "Package contents",
     "orderCta": "Order This Product",
+    "buyNow": "Buy Now",
+    "quantity": "Quantity",
     "whatsappCta": "Ask via WhatsApp",
     "whatsappMessage": "Hello, I'm interested in {name} from Al-Shadhly Furniture, could you share more details?",
     "relatedTitle": "Related Products",
@@ -177,6 +186,41 @@
       "success": "Your request was received! We will contact you soon to finalize the details.",
       "error": "Could not send the request, please check your data and try again."
     }
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "subtitle": "Review your items, adjust quantities, then proceed to checkout.",
+    "summaryTitle": "Cart Summary",
+    "subtotal": "Products total",
+    "deliveryNote": "Cash on delivery. Our team will call you to confirm the order and schedule delivery, with any fees based on your area.",
+    "checkout": "Checkout",
+    "continueShopping": "Continue Shopping",
+    "emptyTitle": "Your cart is empty",
+    "emptyBody": "Browse our products and offers and add what you like to the cart."
+  },
+  "checkout": {
+    "title": "Checkout",
+    "subtitle": "One last step — enter your delivery details and we will contact you to confirm the order.",
+    "formTitle": "Delivery Details",
+    "summary": "Order Summary",
+    "subtotal": "Total",
+    "payment": "Payment Method",
+    "cod": "Cash on Delivery",
+    "codDesc": "Pay in cash when the furniture arrives and you confirm it matches the agreed specifications.",
+    "confirmNote": "Nothing is charged now. Our team confirms every order by phone before preparation, and you can modify or cancel it before then.",
+    "form": {
+      "name": "Full name",
+      "phone": "Mobile number",
+      "city": "City / Governorate",
+      "address": "Detailed address (street, building, floor, landmark)",
+      "notes": "Additional notes",
+      "submit": "Place Order"
+    },
+    "successTitle": "Your order has been received!",
+    "successBody": "Our team will contact you soon to confirm the details and delivery date. Keep your order number for reference.",
+    "orderNumber": "Order number",
+    "emptyCart": "Your cart is empty — add products first.",
+    "goHome": "Back to Home"
   },
   "about": {
     "title": "About Us",

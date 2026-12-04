@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { getProductBySlug, getProducts, getSiteSettings } from "@/lib/data/site-data";
 import { ProductCard } from "@/components/site/product-card";
+import { ProductPurchasePanel } from "@/components/site/add-to-cart";
 import { Reveal } from "@/components/site/reveal";
 import { formatPrice, whatsappLink } from "@/lib/utils";
 
@@ -169,23 +170,37 @@ export default async function ProductDetailPage({ params }: Props) {
                 </div>
               )}
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href={`/order?product=${product.slug}`} className="btn-bronze flex-1 px-6 py-3.5 sm:flex-none">
-                  {t("orderCta")}
-                  <Arrow className="h-4 w-4 rtl:rotate-180" aria-hidden />
-                </Link>
-                {settings.business.whatsapp && (
-                  <a
-                    href={whatsappLink(settings.business.whatsapp, waText)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-whatsapp flex-1 px-6 py-3.5 sm:flex-none"
-                  >
-                    <MessageCircle className="h-4 w-4" aria-hidden />
-                    {t("whatsappCta")}
-                  </a>
-                )}
-              </div>
+              {/* الشراء: منتج مسعّر = سلة/شراء فوري، غير مسعّر = طلب عرض سعر */}
+              {product.price !== null ? (
+                <ProductPurchasePanel
+                  product={{
+                    slug: product.slug,
+                    nameAr: product.name_ar,
+                    nameEn: product.name_en,
+                    price: product.price,
+                    imageUrl: image?.url ?? null,
+                  }}
+                />
+              ) : (
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link href={`/order?product=${product.slug}`} className="btn-bronze flex-1 px-6 py-3.5 sm:flex-none">
+                    {t("orderCta")}
+                    <Arrow className="h-4 w-4 rtl:rotate-180" aria-hidden />
+                  </Link>
+                </div>
+              )}
+
+              {settings.business.whatsapp && (
+                <a
+                  href={whatsappLink(settings.business.whatsapp, waText)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-whatsapp mt-3 px-6 py-3.5 sm:flex-none"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden />
+                  {t("whatsappCta")}
+                </a>
+              )}
             </div>
           </Reveal>
         </div>
