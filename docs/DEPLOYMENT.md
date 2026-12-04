@@ -68,7 +68,7 @@ git push -u origin main
 
 | الملف | وظيفته |
 | --- | --- |
-| `wrangler.jsonc` | إعداد الـ Worker (الاسم `alshadhly-furniture`، Node.js compat، الملفات الثابتة) |
+| `wrangler.jsonc` | إعداد الـ Worker (الاسم `x` — نفس اسم المشروع في لوحة Cloudflare، Node.js compat، الملفات الثابتة) |
 | `open-next.config.ts` | مُحوّل OpenNext لتشغيل Next.js 16 على Workers |
 | `public/_headers` | تخزين دائم للملفات الثابتة في متصفح الزائر |
 | `package.json` | سكربتات: `build:worker` / `preview:worker` / `deploy:worker` |
@@ -83,7 +83,7 @@ git push -u origin main
 
 1. من لوحة Cloudflare: **Workers & Pages → Create → Worker → Connect to Git** (أو Create application → GitHub).
 2. اسمّح لتطبيق **Cloudflare Workers & Pages** بالوصول إلى المستودع.
-3. اختر المستودع، وسمِّ المشروع **`alshadhly-furniture`** بالضبط (يجب أن يطابق `name` داخل `wrangler.jsonc` وإلا فشل البناء).
+3. اختر المستودع، وسمِّ المشروع **`x`** بالضبط (يجب أن يطابق `name` داخل `wrangler.jsonc` وإلا ظهر تعارض أثناء النشر). إن كان اسمه مختلفاً فغيّر `name` في `wrangler.jsonc` ليطابقه.
 
 ### 3) إعدادات البناء (Build settings)
 
@@ -106,7 +106,7 @@ git push -u origin main
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | رابط مشروع Supabase |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | المفتاح العام anon |
-| `NEXT_PUBLIC_SITE_URL` | رابط موقعك النهائي (مثال: `https://alshadhly-furniture.YOUR-NAME.workers.dev`) |
+| `NEXT_PUBLIC_SITE_URL` | رابط موقعك النهائي (مثال: `https://x.YOUR-NAME.workers.dev`) |
 
 **ب) متغيرات التشغيل** (Settings → **Variables and Secrets** للـ Worker نفسه):
 نفس الثلاثة أعلاه + الاختيارية:
@@ -119,7 +119,7 @@ git push -u origin main
 ### 5) انشر واحصل على الرابط
 
 1. اضغط **Save and Deploy** وانتظر 3-5 دقائق.
-2. رابطك: `https://alshadhly-furniture.YOUR-SUBDOMAIN.workers.dev`
+2. رابطك: `https://x.YOUR-SUBDOMAIN.workers.dev`
 3. أي push جديد إلى `main` يعيد البناء والنشر تلقائياً.
 
 ### 6) ربط نطاقك الخاص (اختياري)
@@ -132,7 +132,7 @@ git push -u origin main
 
 من **Authentication → URL Configuration**:
 - **Site URL**: رابطك النهائي.
-- **Redirect URLs**: أضف `https://alshadhly-furniture.YOUR-SUBDOMAIN.workers.dev/**` ورابط نطاقك `https://your-domain.com/**`.
+- **Redirect URLs**: أضف `https://x.YOUR-SUBDOMAIN.workers.dev/**` ورابط نطاقك `https://your-domain.com/**`.
 
 ### ملاحظات تقنية لكلود فلير
 
